@@ -14,25 +14,25 @@ class CodeCli < Formula
     depends_on macos: :ventura
 
     on_arm do
-      url "https://github.com/Mmx233/CodeCli/releases/download/v2.0.1/code_darwin_arm64.tar.gz"
-      sha256 "cda58c48cf657229819b68750e81af35845f590e11ee96fb2dac1b8297d0bdfb"
+      url "https://github.com/Mmx233/CodeCli/releases/download/v2.0.2/code_darwin_arm64.tar.gz"
+      sha256 "320a745cb06a7f93adf08664eea1ebb227a2f0a6d5f9f32da9875f38c4a402f2"
     end
 
     on_intel do
-      url "https://github.com/Mmx233/CodeCli/releases/download/v2.0.1/code_darwin_amd64.tar.gz"
-      sha256 "738ee22b5895b34e84462424c1c849f4c7fe8e085004b9efa9ff76d4e9d1f705"
+      url "https://github.com/Mmx233/CodeCli/releases/download/v2.0.2/code_darwin_amd64.tar.gz"
+      sha256 "e4dc0ba238229c42238fcd54969174f283b45d093ed910b00ce1794b481d1472"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/Mmx233/CodeCli/releases/download/v2.0.1/code_linux_arm64.tar.gz"
-      sha256 "7d22da2ed6fac9c4c7819ced1ad6c4f00ebbbae151057453ff24a27e2c99acaa"
+      url "https://github.com/Mmx233/CodeCli/releases/download/v2.0.2/code_linux_arm64.tar.gz"
+      sha256 "1988cc759c1f1a0ae4c251c995447b141f88754ea2742a9b0369004a2ab8f233"
     end
 
     on_intel do
-      url "https://github.com/Mmx233/CodeCli/releases/download/v2.0.1/code_linux_amd64.tar.gz"
-      sha256 "ced6e4f8b16bac03488aa543670a19c83f7a2bc7d72c262c84fe4a7af75b4ceb"
+      url "https://github.com/Mmx233/CodeCli/releases/download/v2.0.2/code_linux_amd64.tar.gz"
+      sha256 "092aecc6f4a93ce948abffc6e9428d5e8deb70b7e3224f4ac8138bc1f90c6eb3"
     end
   end
 
