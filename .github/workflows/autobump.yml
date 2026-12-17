@@ -1,5 +1,4 @@
-# brew tap-new uses this file to generate an autobump workflow for the new tap
-name: brew bump
+name: Update binary formulae
 
 on:
   push:
@@ -7,35 +6,44 @@ on:
       - main
     paths:
       - .github/workflows/autobump.yml
+      - .github/scripts/update-formula.py
   schedule:
-    # Every day at 22:40 UTC
-    - cron: 40 22 * * *
+    - cron: '40 22 * * *'
 
 permissions: {}
 
-defaults:
-  run:
-    shell: bash -xeuo pipefail {0}
+concurrency: autobump
 
 jobs:
   autobump:
+    name: Update ${{ matrix.formula }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
       pull-requests: write
+    strategy:
+      fail-fast: false
+      matrix:
+        formula: [backoff, code-cli, go-release-cli, heyfile-go]
+
     steps:
-      - name: Set up Homebrew
-        id: set-up-homebrew
-        uses: Homebrew/actions/setup-homebrew@e99025eb970cfa124b8284a35463d87426917478 # 2026.09.28.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
-      - name: Set up git
-        id: git_setup
-        uses: Homebrew/actions/git-user-config@e99025eb970cfa124b8284a35463d87426917478 # 2026.09.28.1
-
-      - name: Bump formulae
+      - name: Update formula
+        id: update
         env:
-          HOMEBREW_GITHUB_API_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          HOMEBREW_GIT_COMMITTER_NAME: ${{ steps.git_setup.outputs.name }}
-          HOMEBREW_GIT_COMMITTER_EMAIL: ${{ steps.git_setup.outputs.email }}
-          TAP_NAME: ${{ steps.set-up-homebrew.outputs.tap-name }}
-        run: brew bump --no-fork --open-pr --formulae --bump-synced --tap="$TAP_NAME"
+          FORMULA: ${{ matrix.formula }}
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/update-formula.py "Formula/$FORMULA.rb"
+
+      - name: Open update pull request
+        if: steps.update.outputs.tag != ''
+        uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8.1.4
+        with:
+          branch: autobump/${{ matrix.formula }}
+          add-paths: Formula/${{ matrix.formula }}.rb
+          commit-message: ${{ matrix.formula }} ${{ steps.update.outputs.tag }}
+          title: ${{ matrix.formula }} ${{ steps.update.outputs.tag }}
+          body: Update the macOS and Linux release URLs and SHA-256 checksums.
